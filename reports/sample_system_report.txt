@@ -1,0 +1,101 @@
+========================================================================
+PYTHON LOG ANALYZER — SECURITY & SUMMARY REPORT
+========================================================================
+Source File     : sample_logs\sample_system.log
+Generated At    : 2026-12-26 10:27:36
+Lines in File   : 19 (blank: 0, unparsed: 1)
+Analyzed Entries: 18
+Filters Applied : None
+Time Range      : 2026-10-14 14:00:01  to  2026-10-14 14:20:00
+
+------------------------------------------------------------------------
+1. LOG STATISTICS
+------------------------------------------------------------------------
+  INFO      : 5
+  WARNING   : 5
+  ERROR     : 7
+  CRITICAL  : 1
+
+Event Categories:
+  SYSTEM_ERROR        : 8
+  GENERAL             : 7
+  SUSPICIOUS_ACCESS   : 3
+
+Most Frequent Error/Critical Messages:
+  [3x] Database connection timeout from 10.0.0.12
+  [2x] Failed to reach upstream payment service at 10.0.0.30
+  [1x] Service worker pool exhausted; restarting workers
+  [1x] Redis connection refused on 10.0.0.40
+  [1x] HTTP 500 "GET /api/status HTTP/1.1" (bytes=180)
+
+Most Frequent Source IP Addresses:
+  10.0.0.12          (4 events)
+  192.0.2.88         (3 events)
+  10.0.0.30          (2 events)
+  192.0.2.55         (2 events)
+  192.168.1.25       (1 events)
+
+------------------------------------------------------------------------
+2. SECURITY EVENT INDICATORS
+------------------------------------------------------------------------
+Note: These alerts are potential security indicators, not confirmed attacks. Always verify context such as authorized maintenance, user typos, or misconfigured services before taking incident-response action.
+
+[1] SEC-003 | HIGH | Suspicious access indicator: SQL injection-like pattern
+    IP Address    : 192.0.2.88
+    Time Window   : 2026-10-14 14:16:15
+    Evidence Count: 1 (lines: 15)
+    Why Flagged   : Found 1 log event(s) matching 'SQL injection-like pattern' (source IP(s): 192.0.2.88). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.
+    Next Step     : Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.
+    Sample Events :
+      - Line 15: 192.0.2.88 - - [14/Oct/2026:14:16:15 +0530] "GET /search?q=1%20UNION%20SELECT%20* HTTP/1.1" 403 310
+
+[2] SEC-003 | LOW | Suspicious access indicator: sensitive file/path probing
+    IP Address    : 192.0.2.88
+    Time Window   : 2026-10-14 14:15:42 to 2026-10-14 14:15:59
+    Evidence Count: 2 (lines: 13, 14)
+    Why Flagged   : Found 2 log event(s) matching 'sensitive file/path probing' (source IP(s): 192.0.2.88). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.
+    Next Step     : Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.
+    Sample Events :
+      - Line 13: 192.0.2.88 - - [14/Oct/2026:14:15:42 +0530] "GET /.env HTTP/1.1" 403 256
+      - Line 14: 192.0.2.88 - - [14/Oct/2026:14:15:59 +0530] "GET /wp-login.php HTTP/1.1" 404 512
+
+[3] SEC-005 | CRITICAL | Repeated errors within a short time period
+    Time Window   : 2026-10-14 14:10:02 to 2026-10-14 14:13:10
+    Evidence Count: 7 (lines: 5, 6, 7, 8, 9, 10, 11)
+    Why Flagged   : Recorded 7 ERROR/CRITICAL events (including 1 CRITICAL) within 5 minutes (threshold: 5). Error bursts can point to service instability, resource exhaustion, misconfiguration, or an active denial-of-service or exploitation attempt.
+    Next Step     : Check the first error in the burst to find the root cause and verify whether affected services are still healthy.
+    Sample Events :
+      - Line 5: 2026-10-14 14:10:02 [ERROR] db_service: Database connection timeout from 10.0.0.12
+      - Line 6: 2026-10-14 14:10:25 [ERROR] db_service: Database connection timeout from 10.0.0.12
+      - Line 7: 2026-10-14 14:11:04 [ERROR] api_gateway: Failed to reach upstream payment service at 10.0.0.30
+      - Line 8: 2026-10-14 14:11:48 [ERROR] db_service: Database connection timeout from 10.0.0.12
+      - Line 9: 2026-10-14 14:12:15 [CRITICAL] app_server: Service worker pool exhausted; restarting workers
+
+------------------------------------------------------------------------
+3. RELEVANT LOG ENTRIES (18)
+------------------------------------------------------------------------
+  L1    2026-10-14 14:00:01 [INFO    ] app_server (GENERAL): Application startup complete on Windows 11 host
+  L2    2026-10-14 14:01:15 [INFO    ] health_check (GENERAL): All core services reported healthy
+  L3    2026-10-14 14:05:22 [WARNING ] db_service (GENERAL) | IP=10.0.0.12: Slow query detected (2450ms) from 10.0.0.12
+  L4    2026-10-14 14:07:40 [INFO    ] api_gateway (GENERAL) | IP=192.168.1.25: Request completed for client 192.168.1.25
+  L5    2026-10-14 14:10:02 [ERROR   ] db_service (SYSTEM_ERROR) | IP=10.0.0.12: Database connection timeout from 10.0.0.12
+  L6    2026-10-14 14:10:25 [ERROR   ] db_service (SYSTEM_ERROR) | IP=10.0.0.12: Database connection timeout from 10.0.0.12
+  L7    2026-10-14 14:11:04 [ERROR   ] api_gateway (SYSTEM_ERROR) | IP=10.0.0.30: Failed to reach upstream payment service at 10.0.0.30
+  L8    2026-10-14 14:11:48 [ERROR   ] db_service (SYSTEM_ERROR) | IP=10.0.0.12: Database connection timeout from 10.0.0.12
+  L9    2026-10-14 14:12:15 [CRITICAL] app_server (SYSTEM_ERROR): Service worker pool exhausted; restarting workers
+  L10   2026-10-14 14:12:50 [ERROR   ] api_gateway (SYSTEM_ERROR) | IP=10.0.0.30: Failed to reach upstream payment service at 10.0.0.30
+  L11   2026-10-14 14:13:10 [ERROR   ] cache_service (SYSTEM_ERROR) | IP=10.0.0.40: Redis connection refused on 10.0.0.40
+  L12   2026-10-14 14:15:10 [INFO    ] web_server (GENERAL) | IP=192.0.2.55: HTTP 200 "GET /index.html HTTP/1.1" (bytes=1024)
+  L13   2026-10-14 14:15:42 [WARNING ] web_server (SUSPICIOUS_ACCESS) | IP=192.0.2.88: HTTP 403 "GET /.env HTTP/1.1" (bytes=256)
+  L14   2026-10-14 14:15:59 [WARNING ] web_server (SUSPICIOUS_ACCESS) | IP=192.0.2.88: HTTP 404 "GET /wp-login.php HTTP/1.1" (bytes=512)
+  L15   2026-10-14 14:16:15 [WARNING ] web_server (SUSPICIOUS_ACCESS) | IP=192.0.2.88: HTTP 403 "GET /search?q=1%20UNION%20SELECT%20* HTTP/1.1" (bytes=310)
+  L16   2026-10-14 14:17:02 [ERROR   ] web_server (SYSTEM_ERROR) | IP=192.0.2.55: HTTP 500 "GET /api/status HTTP/1.1" (bytes=180)
+  L17   2026-10-14 14:18:30 [WARNING ] monitor (GENERAL): High memory usage detected (88%)
+  L19   2026-10-14 14:20:00 [INFO    ] app_server (GENERAL): Recovery check passed; error rate returning to normal
+
+------------------------------------------------------------------------
+4. UNPARSED LINES (1)
+------------------------------------------------------------------------
+  L18   Reason: Line did not match any supported log format
+        Raw   : this is an unformatted stray debug note
+========================================================================

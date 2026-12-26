@@ -1,0 +1,42 @@
+record_type,identifier,timestamp,level,source,ip_address,event_type,severity,details
+SUMMARY,source_file,2026-12-26 10:27:36,,,,,,sample_logs\sample_system.log
+SUMMARY,total_entries,,,,,,,18
+SUMMARY,unparsed_lines,,,,,,,1
+SUMMARY,filters_applied,,,,,,,None
+SUMMARY,level_INFO,,INFO,,,,,5
+SUMMARY,level_WARNING,,WARNING,,,,,5
+SUMMARY,level_ERROR,,ERROR,,,,,7
+SUMMARY,level_CRITICAL,,CRITICAL,,,,,1
+SUMMARY,top_error,,ERROR,,,,,3x: Database connection timeout from 10.0.0.12
+SUMMARY,top_error,,ERROR,,,,,2x: Failed to reach upstream payment service at 10.0.0.30
+SUMMARY,top_error,,ERROR,,,,,1x: Service worker pool exhausted; restarting workers
+SUMMARY,top_error,,ERROR,,,,,1x: Redis connection refused on 10.0.0.40
+SUMMARY,top_error,,ERROR,,,,,"1x: HTTP 500 ""GET /api/status HTTP/1.1"" (bytes=180)"
+SUMMARY,top_ip,,,,10.0.0.12,,,4 events
+SUMMARY,top_ip,,,,192.0.2.88,,,3 events
+SUMMARY,top_ip,,,,10.0.0.30,,,2 events
+SUMMARY,top_ip,,,,192.0.2.55,,,2 events
+SUMMARY,top_ip,,,,192.168.1.25,,,1 events
+SUMMARY,security_note,,,,,,,"These alerts are potential security indicators, not confirmed attacks. Always verify context such as authorized maintenance, user typos, or misconfigured services before taking incident-response action."
+SECURITY_ALERT,SEC-003,2026-10-14 14:16:15,,security_detector,192.0.2.88,Suspicious access indicator: SQL injection-like pattern,HIGH,"Found 1 log event(s) matching 'SQL injection-like pattern' (source IP(s): 192.0.2.88). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs. | Evidence lines: 15"
+SECURITY_ALERT,SEC-003,2026-10-14 14:15:42 to 2026-10-14 14:15:59,,security_detector,192.0.2.88,Suspicious access indicator: sensitive file/path probing,LOW,"Found 2 log event(s) matching 'sensitive file/path probing' (source IP(s): 192.0.2.88). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs. | Evidence lines: 13, 14"
+SECURITY_ALERT,SEC-005,2026-10-14 14:10:02 to 2026-10-14 14:13:10,,security_detector,,Repeated errors within a short time period,CRITICAL,"Recorded 7 ERROR/CRITICAL events (including 1 CRITICAL) within 5 minutes (threshold: 5). Error bursts can point to service instability, resource exhaustion, misconfiguration, or an active denial-of-service or exploitation attempt. | Evidence lines: 5, 6, 7, 8, 9, 10, 11"
+LOG_ENTRY,1,2026-10-14 14:00:01,INFO,app_server,,GENERAL,,Application startup complete on Windows 11 host
+LOG_ENTRY,2,2026-10-14 14:01:15,INFO,health_check,,GENERAL,,All core services reported healthy
+LOG_ENTRY,3,2026-10-14 14:05:22,WARNING,db_service,10.0.0.12,GENERAL,,Slow query detected (2450ms) from 10.0.0.12
+LOG_ENTRY,4,2026-10-14 14:07:40,INFO,api_gateway,192.168.1.25,GENERAL,,Request completed for client 192.168.1.25
+LOG_ENTRY,5,2026-10-14 14:10:02,ERROR,db_service,10.0.0.12,SYSTEM_ERROR,,Database connection timeout from 10.0.0.12
+LOG_ENTRY,6,2026-10-14 14:10:25,ERROR,db_service,10.0.0.12,SYSTEM_ERROR,,Database connection timeout from 10.0.0.12
+LOG_ENTRY,7,2026-10-14 14:11:04,ERROR,api_gateway,10.0.0.30,SYSTEM_ERROR,,Failed to reach upstream payment service at 10.0.0.30
+LOG_ENTRY,8,2026-10-14 14:11:48,ERROR,db_service,10.0.0.12,SYSTEM_ERROR,,Database connection timeout from 10.0.0.12
+LOG_ENTRY,9,2026-10-14 14:12:15,CRITICAL,app_server,,SYSTEM_ERROR,,Service worker pool exhausted; restarting workers
+LOG_ENTRY,10,2026-10-14 14:12:50,ERROR,api_gateway,10.0.0.30,SYSTEM_ERROR,,Failed to reach upstream payment service at 10.0.0.30
+LOG_ENTRY,11,2026-10-14 14:13:10,ERROR,cache_service,10.0.0.40,SYSTEM_ERROR,,Redis connection refused on 10.0.0.40
+LOG_ENTRY,12,2026-10-14 14:15:10,INFO,web_server,192.0.2.55,GENERAL,,"HTTP 200 ""GET /index.html HTTP/1.1"" (bytes=1024)"
+LOG_ENTRY,13,2026-10-14 14:15:42,WARNING,web_server,192.0.2.88,SUSPICIOUS_ACCESS,,"HTTP 403 ""GET /.env HTTP/1.1"" (bytes=256)"
+LOG_ENTRY,14,2026-10-14 14:15:59,WARNING,web_server,192.0.2.88,SUSPICIOUS_ACCESS,,"HTTP 404 ""GET /wp-login.php HTTP/1.1"" (bytes=512)"
+LOG_ENTRY,15,2026-10-14 14:16:15,WARNING,web_server,192.0.2.88,SUSPICIOUS_ACCESS,,"HTTP 403 ""GET /search?q=1%20UNION%20SELECT%20* HTTP/1.1"" (bytes=310)"
+LOG_ENTRY,16,2026-10-14 14:17:02,ERROR,web_server,192.0.2.55,SYSTEM_ERROR,,"HTTP 500 ""GET /api/status HTTP/1.1"" (bytes=180)"
+LOG_ENTRY,17,2026-10-14 14:18:30,WARNING,monitor,,GENERAL,,High memory usage detected (88%)
+LOG_ENTRY,19,2026-10-14 14:20:00,INFO,app_server,,GENERAL,,Recovery check passed; error rate returning to normal
+UNPARSED_LINE,18,,UNKNOWN,,,,,Line did not match any supported log format | Raw: this is an unformatted stray debug note

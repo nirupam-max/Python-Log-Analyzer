@@ -1,0 +1,432 @@
+{
+  "metadata": {
+    "source_file": "sample_logs\\sample_auth.log",
+    "generated_at": "2026-12-26 11:15:09",
+    "total_lines_in_file": 21,
+    "blank_lines": 0,
+    "parsed_entries_in_file": 20,
+    "entries_in_report": 20,
+    "unparsed_lines": 1,
+    "filters_applied": {}
+  },
+  "statistics": {
+    "total_entries": 20,
+    "unparsed_count": 1,
+    "blank_lines": 0,
+    "level_counts": {
+      "INFO": 7,
+      "WARNING": 8,
+      "ERROR": 4,
+      "CRITICAL": 1
+    },
+    "event_type_counts": {
+      "FAILED_LOGIN": 9,
+      "GENERAL": 4,
+      "SUCCESS_LOGIN": 3,
+      "PRIVILEGE_CHANGE": 2,
+      "SUSPICIOUS_ACCESS": 2
+    },
+    "top_error_messages": [
+      {
+        "message": "Failed login for user admin from 192.168.1.10",
+        "count": 3
+      },
+      {
+        "message": "Failed login for user root from 192.168.1.10",
+        "count": 1
+      },
+      {
+        "message": "Accepted password for root from 203.0.113.99 port 60122 ssh2",
+        "count": 1
+      }
+    ],
+    "top_ip_addresses": [
+      {
+        "ip_address": "192.168.1.10",
+        "count": 5
+      },
+      {
+        "ip_address": "203.0.113.45",
+        "count": 4
+      },
+      {
+        "ip_address": "10.0.0.15",
+        "count": 2
+      },
+      {
+        "ip_address": "10.0.0.22",
+        "count": 2
+      },
+      {
+        "ip_address": "198.51.100.77",
+        "count": 2
+      }
+    ],
+    "earliest_timestamp": "2026-10-12 08:45:10",
+    "latest_timestamp": "2026-10-12 09:28:18"
+  },
+  "security_analysis": {
+    "total_alerts": 7,
+    "note": "These alerts are potential security indicators, not confirmed attacks. Always verify context such as authorized maintenance, user typos, or misconfigured services before taking incident-response action.",
+    "thresholds": {
+      "failed_login_threshold": 3,
+      "ip_failed_login_threshold": 3,
+      "failed_login_window_minutes": 10,
+      "failed_before_success_threshold": 3,
+      "error_burst_threshold": 5,
+      "error_burst_window_minutes": 5,
+      "suspicious_access_threshold": 1
+    },
+    "alerts": [
+      {
+        "rule_id": "SEC-001",
+        "title": "Repeated failed login attempts detected",
+        "severity": "HIGH",
+        "ip_address": null,
+        "time_window": "2026-10-12 09:02:14 to 2026-10-12 09:11:22",
+        "evidence_count": 7,
+        "evidence_lines": [
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12
+        ],
+        "explanation": "7 failed login attempts occurred within a 10-minute window (threshold: 3). A single typo is normal, but repeated failures in a short span may indicate password guessing, credential stuffing, or a misconfigured script.",
+        "recommendation": "Review whether the targeted usernames are valid accounts and check if any failed logins were followed by a successful login.",
+        "sample_events": [
+          "Line 5: 2026-10-12 09:02:14 [ERROR] auth_service: Failed login for user admin from 192.168.1.10",
+          "Line 6: 2026-10-12 09:03:05 [ERROR] auth_service: Failed login for user admin from 192.168.1.10",
+          "Line 7: 2026-10-12 09:04:19 [ERROR] auth_service: Failed login for user root from 192.168.1.10",
+          "Line 9: Oct 12 09:10:11 lab-server sshd[2410]: Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2",
+          "Line 10: Oct 12 09:10:34 lab-server sshd[2412]: Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2"
+        ]
+      },
+      {
+        "rule_id": "SEC-002",
+        "title": "Multiple failed login attempts from IP 192.168.1.10",
+        "severity": "MEDIUM",
+        "ip_address": "192.168.1.10",
+        "time_window": "2026-10-12 09:02:14 to 2026-10-12 09:04:19",
+        "evidence_count": 3,
+        "evidence_lines": [
+          5,
+          6,
+          7
+        ],
+        "explanation": "IP address 192.168.1.10 generated 3 failed login attempts within 10 minutes (threshold: 3). This pattern is common in brute-force attempts, though it can also happen if a legitimate user or automated client has an expired password.",
+        "recommendation": "Verify ownership of this IP address. Consider rate-limiting or temporary blocking if the source is unauthorized.",
+        "sample_events": [
+          "Line 5: 2026-10-12 09:02:14 [ERROR] auth_service: Failed login for user admin from 192.168.1.10",
+          "Line 6: 2026-10-12 09:03:05 [ERROR] auth_service: Failed login for user admin from 192.168.1.10",
+          "Line 7: 2026-10-12 09:04:19 [ERROR] auth_service: Failed login for user root from 192.168.1.10"
+        ]
+      },
+      {
+        "rule_id": "SEC-002",
+        "title": "Multiple failed login attempts from IP 203.0.113.45",
+        "severity": "MEDIUM",
+        "ip_address": "203.0.113.45",
+        "time_window": "2026-10-12 09:10:11 to 2026-10-12 09:11:22",
+        "evidence_count": 4,
+        "evidence_lines": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "explanation": "IP address 203.0.113.45 generated 4 failed login attempts within 10 minutes (threshold: 3). This pattern is common in brute-force attempts, though it can also happen if a legitimate user or automated client has an expired password.",
+        "recommendation": "Verify ownership of this IP address. Consider rate-limiting or temporary blocking if the source is unauthorized.",
+        "sample_events": [
+          "Line 9: Oct 12 09:10:11 lab-server sshd[2410]: Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2",
+          "Line 10: Oct 12 09:10:34 lab-server sshd[2412]: Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2",
+          "Line 11: Oct 12 09:10:59 lab-server sshd[2415]: Failed password for invalid user admin from 203.0.113.45 port 54029 ssh2",
+          "Line 12: Oct 12 09:11:22 lab-server sshd[2418]: Failed password for invalid user test from 203.0.113.45 port 54040 ssh2"
+        ]
+      },
+      {
+        "rule_id": "SEC-003",
+        "title": "Suspicious access indicator: invalid/nonexistent user probe",
+        "severity": "MEDIUM",
+        "ip_address": "203.0.113.45",
+        "time_window": "2026-10-12 09:10:11 to 2026-10-12 09:11:22",
+        "evidence_count": 4,
+        "evidence_lines": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "explanation": "Found 4 log event(s) matching 'invalid/nonexistent user probe' (source IP(s): 203.0.113.45). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.",
+        "recommendation": "Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.",
+        "sample_events": [
+          "Line 9: Oct 12 09:10:11 lab-server sshd[2410]: Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2",
+          "Line 10: Oct 12 09:10:34 lab-server sshd[2412]: Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2",
+          "Line 11: Oct 12 09:10:59 lab-server sshd[2415]: Failed password for invalid user admin from 203.0.113.45 port 54029 ssh2",
+          "Line 12: Oct 12 09:11:22 lab-server sshd[2418]: Failed password for invalid user test from 203.0.113.45 port 54040 ssh2"
+        ]
+      },
+      {
+        "rule_id": "SEC-003",
+        "title": "Suspicious access indicator: path traversal",
+        "severity": "HIGH",
+        "ip_address": "198.51.100.77",
+        "time_window": "2026-10-12 09:17:02",
+        "evidence_count": 1,
+        "evidence_lines": [
+          15
+        ],
+        "explanation": "Found 1 log event(s) matching 'path traversal' (source IP(s): 198.51.100.77). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.",
+        "recommendation": "Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.",
+        "sample_events": [
+          "Line 15: 2026-10-12 09:17:02 [WARNING] web_auth: Suspicious request for ../../etc/passwd from 198.51.100.77"
+        ]
+      },
+      {
+        "rule_id": "SEC-003",
+        "title": "Suspicious access indicator: unauthorized/forbidden access",
+        "severity": "LOW",
+        "ip_address": "198.51.100.77",
+        "time_window": "2026-10-12 09:16:30",
+        "evidence_count": 1,
+        "evidence_lines": [
+          14
+        ],
+        "explanation": "Found 1 log event(s) matching 'unauthorized/forbidden access' (source IP(s): 198.51.100.77). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.",
+        "recommendation": "Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.",
+        "sample_events": [
+          "Line 14: 2026-10-12 09:16:30 [WARNING] auth_service: Unauthorized access attempt to /admin from 198.51.100.77"
+        ]
+      },
+      {
+        "rule_id": "SEC-004",
+        "title": "Unusual privilege or administrator activity",
+        "severity": "HIGH",
+        "ip_address": null,
+        "time_window": "2026-10-12 09:15:05 to 2026-10-12 09:17:45",
+        "evidence_count": 2,
+        "evidence_lines": [
+          13,
+          16
+        ],
+        "explanation": "Detected 2 event(s) involving elevated privileges or administrative actions (such as sudo, root logins, or group/permission changes). Privileged activity may be completely legitimate during maintenance, but unauthorized changes carry high security impact.",
+        "recommendation": "Confirm each privileged command or account change matches an approved administrator action or maintenance window.",
+        "sample_events": [
+          "Line 13: Oct 12 09:15:05 lab-server sudo[2490]: alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/usr/sbin/usermod -aG sudo bob",
+          "Line 16: 2026-10-12 09:17:45 [CRITICAL] sshd: Accepted password for root from 203.0.113.99 port 60122 ssh2"
+        ]
+      }
+    ]
+  },
+  "entries": [
+    {
+      "line_number": 1,
+      "timestamp": "2026-10-12 08:45:10",
+      "level": "INFO",
+      "source": "auth_service",
+      "ip_address": null,
+      "event_type": "GENERAL",
+      "message": "Service started and listening on port 22",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 2,
+      "timestamp": "2026-10-12 08:50:02",
+      "level": "INFO",
+      "source": "sshd",
+      "ip_address": "10.0.0.15",
+      "event_type": "SUCCESS_LOGIN",
+      "message": "Accepted password for user alice from 10.0.0.15 port 51204 ssh2",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 3,
+      "timestamp": "2026-10-12 08:55:41",
+      "level": "WARNING",
+      "source": "sshd",
+      "ip_address": "10.0.0.22",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed password for user charlie from 10.0.0.22 port 49811 ssh2",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 4,
+      "timestamp": "2026-10-12 08:56:03",
+      "level": "INFO",
+      "source": "sshd",
+      "ip_address": "10.0.0.22",
+      "event_type": "SUCCESS_LOGIN",
+      "message": "Accepted password for user charlie from 10.0.0.22 port 49815 ssh2",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 5,
+      "timestamp": "2026-10-12 09:02:14",
+      "level": "ERROR",
+      "source": "auth_service",
+      "ip_address": "192.168.1.10",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed login for user admin from 192.168.1.10",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 6,
+      "timestamp": "2026-10-12 09:03:05",
+      "level": "ERROR",
+      "source": "auth_service",
+      "ip_address": "192.168.1.10",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed login for user admin from 192.168.1.10",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 7,
+      "timestamp": "2026-10-12 09:04:19",
+      "level": "ERROR",
+      "source": "auth_service",
+      "ip_address": "192.168.1.10",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed login for user root from 192.168.1.10",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 8,
+      "timestamp": "2026-10-12 09:05:00",
+      "level": "WARNING",
+      "source": "auth_service",
+      "ip_address": "192.168.1.10",
+      "event_type": "GENERAL",
+      "message": "Account locked temporarily after repeated failures for user admin from 192.168.1.10",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 9,
+      "timestamp": "2026-10-12 09:10:11",
+      "level": "WARNING",
+      "source": "sshd[2410]",
+      "ip_address": "203.0.113.45",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2",
+      "log_format": "syslog"
+    },
+    {
+      "line_number": 10,
+      "timestamp": "2026-10-12 09:10:34",
+      "level": "WARNING",
+      "source": "sshd[2412]",
+      "ip_address": "203.0.113.45",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2",
+      "log_format": "syslog"
+    },
+    {
+      "line_number": 11,
+      "timestamp": "2026-10-12 09:10:59",
+      "level": "WARNING",
+      "source": "sshd[2415]",
+      "ip_address": "203.0.113.45",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed password for invalid user admin from 203.0.113.45 port 54029 ssh2",
+      "log_format": "syslog"
+    },
+    {
+      "line_number": 12,
+      "timestamp": "2026-10-12 09:11:22",
+      "level": "WARNING",
+      "source": "sshd[2418]",
+      "ip_address": "203.0.113.45",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed password for invalid user test from 203.0.113.45 port 54040 ssh2",
+      "log_format": "syslog"
+    },
+    {
+      "line_number": 13,
+      "timestamp": "2026-10-12 09:15:05",
+      "level": "INFO",
+      "source": "sudo[2490]",
+      "ip_address": null,
+      "event_type": "PRIVILEGE_CHANGE",
+      "message": "alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/usr/sbin/usermod -aG sudo bob",
+      "log_format": "syslog"
+    },
+    {
+      "line_number": 14,
+      "timestamp": "2026-10-12 09:16:30",
+      "level": "WARNING",
+      "source": "auth_service",
+      "ip_address": "198.51.100.77",
+      "event_type": "SUSPICIOUS_ACCESS",
+      "message": "Unauthorized access attempt to /admin from 198.51.100.77",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 15,
+      "timestamp": "2026-10-12 09:17:02",
+      "level": "WARNING",
+      "source": "web_auth",
+      "ip_address": "198.51.100.77",
+      "event_type": "SUSPICIOUS_ACCESS",
+      "message": "Suspicious request for ../../etc/passwd from 198.51.100.77",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 16,
+      "timestamp": "2026-10-12 09:17:45",
+      "level": "CRITICAL",
+      "source": "sshd",
+      "ip_address": "203.0.113.99",
+      "event_type": "PRIVILEGE_CHANGE",
+      "message": "Accepted password for root from 203.0.113.99 port 60122 ssh2",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 17,
+      "timestamp": "2026-10-12 09:20:00",
+      "level": "INFO",
+      "source": "auth_service",
+      "ip_address": "10.0.0.50",
+      "event_type": "SUCCESS_LOGIN",
+      "message": "Session opened for user svc_backup from 10.0.0.50",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 19,
+      "timestamp": "2026-10-12 09:25:12",
+      "level": "INFO",
+      "source": "auth_service",
+      "ip_address": "10.0.0.15",
+      "event_type": "GENERAL",
+      "message": "User alice logged out from 10.0.0.15",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 20,
+      "timestamp": "2026-10-12 09:26:01",
+      "level": "ERROR",
+      "source": "auth_service",
+      "ip_address": "192.168.1.10",
+      "event_type": "FAILED_LOGIN",
+      "message": "Failed login for user admin from 192.168.1.10",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 21,
+      "timestamp": "2026-10-12 09:28:18",
+      "level": "INFO",
+      "source": "auth_service",
+      "ip_address": null,
+      "event_type": "GENERAL",
+      "message": "Audit log rotation completed",
+      "log_format": "standard"
+    }
+  ],
+  "unparsed_entries": [
+    {
+      "line_number": 18,
+      "raw_line": "CORRUPTED_LINE_WITHOUT_TIMESTAMP_OR_FORMAT",
+      "reason": "Line did not match any supported log format"
+    }
+  ]
+}

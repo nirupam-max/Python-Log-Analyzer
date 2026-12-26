@@ -1,0 +1,337 @@
+{
+  "metadata": {
+    "source_file": "sample_logs\\sample_system.log",
+    "generated_at": "2026-12-26 10:27:36",
+    "total_lines_in_file": 19,
+    "blank_lines": 0,
+    "parsed_entries_in_file": 18,
+    "entries_in_report": 18,
+    "unparsed_lines": 1,
+    "filters_applied": {}
+  },
+  "statistics": {
+    "total_entries": 18,
+    "unparsed_count": 1,
+    "blank_lines": 0,
+    "level_counts": {
+      "INFO": 5,
+      "WARNING": 5,
+      "ERROR": 7,
+      "CRITICAL": 1
+    },
+    "event_type_counts": {
+      "SYSTEM_ERROR": 8,
+      "GENERAL": 7,
+      "SUSPICIOUS_ACCESS": 3
+    },
+    "top_error_messages": [
+      {
+        "message": "Database connection timeout from 10.0.0.12",
+        "count": 3
+      },
+      {
+        "message": "Failed to reach upstream payment service at 10.0.0.30",
+        "count": 2
+      },
+      {
+        "message": "Service worker pool exhausted; restarting workers",
+        "count": 1
+      },
+      {
+        "message": "Redis connection refused on 10.0.0.40",
+        "count": 1
+      },
+      {
+        "message": "HTTP 500 \"GET /api/status HTTP/1.1\" (bytes=180)",
+        "count": 1
+      }
+    ],
+    "top_ip_addresses": [
+      {
+        "ip_address": "10.0.0.12",
+        "count": 4
+      },
+      {
+        "ip_address": "192.0.2.88",
+        "count": 3
+      },
+      {
+        "ip_address": "10.0.0.30",
+        "count": 2
+      },
+      {
+        "ip_address": "192.0.2.55",
+        "count": 2
+      },
+      {
+        "ip_address": "192.168.1.25",
+        "count": 1
+      }
+    ],
+    "earliest_timestamp": "2026-10-14 14:00:01",
+    "latest_timestamp": "2026-10-14 14:20:00"
+  },
+  "security_analysis": {
+    "total_alerts": 3,
+    "note": "These alerts are potential security indicators, not confirmed attacks. Always verify context such as authorized maintenance, user typos, or misconfigured services before taking incident-response action.",
+    "thresholds": {
+      "failed_login_threshold": 3,
+      "ip_failed_login_threshold": 3,
+      "failed_login_window_minutes": 10,
+      "error_burst_threshold": 5,
+      "error_burst_window_minutes": 5,
+      "suspicious_access_threshold": 1
+    },
+    "alerts": [
+      {
+        "rule_id": "SEC-003",
+        "title": "Suspicious access indicator: SQL injection-like pattern",
+        "severity": "HIGH",
+        "ip_address": "192.0.2.88",
+        "time_window": "2026-10-14 14:16:15",
+        "evidence_count": 1,
+        "evidence_lines": [
+          15
+        ],
+        "explanation": "Found 1 log event(s) matching 'SQL injection-like pattern' (source IP(s): 192.0.2.88). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.",
+        "recommendation": "Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.",
+        "sample_events": [
+          "Line 15: 192.0.2.88 - - [14/Oct/2026:14:16:15 +0530] \"GET /search?q=1%20UNION%20SELECT%20* HTTP/1.1\" 403 310"
+        ]
+      },
+      {
+        "rule_id": "SEC-003",
+        "title": "Suspicious access indicator: sensitive file/path probing",
+        "severity": "LOW",
+        "ip_address": "192.0.2.88",
+        "time_window": "2026-10-14 14:15:42 to 2026-10-14 14:15:59",
+        "evidence_count": 2,
+        "evidence_lines": [
+          13,
+          14
+        ],
+        "explanation": "Found 2 log event(s) matching 'sensitive file/path probing' (source IP(s): 192.0.2.88). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.",
+        "recommendation": "Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.",
+        "sample_events": [
+          "Line 13: 192.0.2.88 - - [14/Oct/2026:14:15:42 +0530] \"GET /.env HTTP/1.1\" 403 256",
+          "Line 14: 192.0.2.88 - - [14/Oct/2026:14:15:59 +0530] \"GET /wp-login.php HTTP/1.1\" 404 512"
+        ]
+      },
+      {
+        "rule_id": "SEC-005",
+        "title": "Repeated errors within a short time period",
+        "severity": "CRITICAL",
+        "ip_address": null,
+        "time_window": "2026-10-14 14:10:02 to 2026-10-14 14:13:10",
+        "evidence_count": 7,
+        "evidence_lines": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "explanation": "Recorded 7 ERROR/CRITICAL events (including 1 CRITICAL) within 5 minutes (threshold: 5). Error bursts can point to service instability, resource exhaustion, misconfiguration, or an active denial-of-service or exploitation attempt.",
+        "recommendation": "Check the first error in the burst to find the root cause and verify whether affected services are still healthy.",
+        "sample_events": [
+          "Line 5: 2026-10-14 14:10:02 [ERROR] db_service: Database connection timeout from 10.0.0.12",
+          "Line 6: 2026-10-14 14:10:25 [ERROR] db_service: Database connection timeout from 10.0.0.12",
+          "Line 7: 2026-10-14 14:11:04 [ERROR] api_gateway: Failed to reach upstream payment service at 10.0.0.30",
+          "Line 8: 2026-10-14 14:11:48 [ERROR] db_service: Database connection timeout from 10.0.0.12",
+          "Line 9: 2026-10-14 14:12:15 [CRITICAL] app_server: Service worker pool exhausted; restarting workers"
+        ]
+      }
+    ]
+  },
+  "entries": [
+    {
+      "line_number": 1,
+      "timestamp": "2026-10-14 14:00:01",
+      "level": "INFO",
+      "source": "app_server",
+      "ip_address": null,
+      "event_type": "GENERAL",
+      "message": "Application startup complete on Windows 11 host",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 2,
+      "timestamp": "2026-10-14 14:01:15",
+      "level": "INFO",
+      "source": "health_check",
+      "ip_address": null,
+      "event_type": "GENERAL",
+      "message": "All core services reported healthy",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 3,
+      "timestamp": "2026-10-14 14:05:22",
+      "level": "WARNING",
+      "source": "db_service",
+      "ip_address": "10.0.0.12",
+      "event_type": "GENERAL",
+      "message": "Slow query detected (2450ms) from 10.0.0.12",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 4,
+      "timestamp": "2026-10-14 14:07:40",
+      "level": "INFO",
+      "source": "api_gateway",
+      "ip_address": "192.168.1.25",
+      "event_type": "GENERAL",
+      "message": "Request completed for client 192.168.1.25",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 5,
+      "timestamp": "2026-10-14 14:10:02",
+      "level": "ERROR",
+      "source": "db_service",
+      "ip_address": "10.0.0.12",
+      "event_type": "SYSTEM_ERROR",
+      "message": "Database connection timeout from 10.0.0.12",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 6,
+      "timestamp": "2026-10-14 14:10:25",
+      "level": "ERROR",
+      "source": "db_service",
+      "ip_address": "10.0.0.12",
+      "event_type": "SYSTEM_ERROR",
+      "message": "Database connection timeout from 10.0.0.12",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 7,
+      "timestamp": "2026-10-14 14:11:04",
+      "level": "ERROR",
+      "source": "api_gateway",
+      "ip_address": "10.0.0.30",
+      "event_type": "SYSTEM_ERROR",
+      "message": "Failed to reach upstream payment service at 10.0.0.30",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 8,
+      "timestamp": "2026-10-14 14:11:48",
+      "level": "ERROR",
+      "source": "db_service",
+      "ip_address": "10.0.0.12",
+      "event_type": "SYSTEM_ERROR",
+      "message": "Database connection timeout from 10.0.0.12",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 9,
+      "timestamp": "2026-10-14 14:12:15",
+      "level": "CRITICAL",
+      "source": "app_server",
+      "ip_address": null,
+      "event_type": "SYSTEM_ERROR",
+      "message": "Service worker pool exhausted; restarting workers",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 10,
+      "timestamp": "2026-10-14 14:12:50",
+      "level": "ERROR",
+      "source": "api_gateway",
+      "ip_address": "10.0.0.30",
+      "event_type": "SYSTEM_ERROR",
+      "message": "Failed to reach upstream payment service at 10.0.0.30",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 11,
+      "timestamp": "2026-10-14 14:13:10",
+      "level": "ERROR",
+      "source": "cache_service",
+      "ip_address": "10.0.0.40",
+      "event_type": "SYSTEM_ERROR",
+      "message": "Redis connection refused on 10.0.0.40",
+      "log_format": "level_first"
+    },
+    {
+      "line_number": 12,
+      "timestamp": "2026-10-14 14:15:10",
+      "level": "INFO",
+      "source": "web_server",
+      "ip_address": "192.0.2.55",
+      "event_type": "GENERAL",
+      "message": "HTTP 200 \"GET /index.html HTTP/1.1\" (bytes=1024)",
+      "log_format": "web_access"
+    },
+    {
+      "line_number": 13,
+      "timestamp": "2026-10-14 14:15:42",
+      "level": "WARNING",
+      "source": "web_server",
+      "ip_address": "192.0.2.88",
+      "event_type": "SUSPICIOUS_ACCESS",
+      "message": "HTTP 403 \"GET /.env HTTP/1.1\" (bytes=256)",
+      "log_format": "web_access"
+    },
+    {
+      "line_number": 14,
+      "timestamp": "2026-10-14 14:15:59",
+      "level": "WARNING",
+      "source": "web_server",
+      "ip_address": "192.0.2.88",
+      "event_type": "SUSPICIOUS_ACCESS",
+      "message": "HTTP 404 \"GET /wp-login.php HTTP/1.1\" (bytes=512)",
+      "log_format": "web_access"
+    },
+    {
+      "line_number": 15,
+      "timestamp": "2026-10-14 14:16:15",
+      "level": "WARNING",
+      "source": "web_server",
+      "ip_address": "192.0.2.88",
+      "event_type": "SUSPICIOUS_ACCESS",
+      "message": "HTTP 403 \"GET /search?q=1%20UNION%20SELECT%20* HTTP/1.1\" (bytes=310)",
+      "log_format": "web_access"
+    },
+    {
+      "line_number": 16,
+      "timestamp": "2026-10-14 14:17:02",
+      "level": "ERROR",
+      "source": "web_server",
+      "ip_address": "192.0.2.55",
+      "event_type": "SYSTEM_ERROR",
+      "message": "HTTP 500 \"GET /api/status HTTP/1.1\" (bytes=180)",
+      "log_format": "web_access"
+    },
+    {
+      "line_number": 17,
+      "timestamp": "2026-10-14 14:18:30",
+      "level": "WARNING",
+      "source": "monitor",
+      "ip_address": null,
+      "event_type": "GENERAL",
+      "message": "High memory usage detected (88%)",
+      "log_format": "standard"
+    },
+    {
+      "line_number": 19,
+      "timestamp": "2026-10-14 14:20:00",
+      "level": "INFO",
+      "source": "app_server",
+      "ip_address": null,
+      "event_type": "GENERAL",
+      "message": "Recovery check passed; error rate returning to normal",
+      "log_format": "standard"
+    }
+  ],
+  "unparsed_entries": [
+    {
+      "line_number": 18,
+      "raw_line": "this is an unformatted stray debug note",
+      "reason": "Line did not match any supported log format"
+    }
+  ]
+}

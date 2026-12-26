@@ -1,0 +1,146 @@
+========================================================================
+PYTHON LOG ANALYZER — SECURITY & SUMMARY REPORT
+========================================================================
+Source File     : sample_logs\sample_auth.log
+Generated At    : 2026-12-26 11:15:09
+Lines in File   : 21 (blank: 0, unparsed: 1)
+Analyzed Entries: 20
+Filters Applied : None
+Time Range      : 2026-10-12 08:45:10  to  2026-10-12 09:28:18
+
+------------------------------------------------------------------------
+1. LOG STATISTICS
+------------------------------------------------------------------------
+  INFO      : 7
+  WARNING   : 8
+  ERROR     : 4
+  CRITICAL  : 1
+
+Event Categories:
+  FAILED_LOGIN        : 9
+  GENERAL             : 4
+  SUCCESS_LOGIN       : 3
+  PRIVILEGE_CHANGE    : 2
+  SUSPICIOUS_ACCESS   : 2
+
+Most Frequent Error/Critical Messages:
+  [3x] Failed login for user admin from 192.168.1.10
+  [1x] Failed login for user root from 192.168.1.10
+  [1x] Accepted password for root from 203.0.113.99 port 60122 ssh2
+
+Most Frequent Source IP Addresses:
+  192.168.1.10       (5 events)
+  203.0.113.45       (4 events)
+  10.0.0.15          (2 events)
+  10.0.0.22          (2 events)
+  198.51.100.77      (2 events)
+
+------------------------------------------------------------------------
+2. SECURITY EVENT INDICATORS
+------------------------------------------------------------------------
+Note: These alerts are potential security indicators, not confirmed attacks. Always verify context such as authorized maintenance, user typos, or misconfigured services before taking incident-response action.
+
+[1] SEC-001 | HIGH | Repeated failed login attempts detected
+    Time Window   : 2026-10-12 09:02:14 to 2026-10-12 09:11:22
+    Evidence Count: 7 (lines: 5, 6, 7, 9, 10, 11, 12)
+    Why Flagged   : 7 failed login attempts occurred within a 10-minute window (threshold: 3). A single typo is normal, but repeated failures in a short span may indicate password guessing, credential stuffing, or a misconfigured script.
+    Next Step     : Review whether the targeted usernames are valid accounts and check if any failed logins were followed by a successful login.
+    Sample Events :
+      - Line 5: 2026-10-12 09:02:14 [ERROR] auth_service: Failed login for user admin from 192.168.1.10
+      - Line 6: 2026-10-12 09:03:05 [ERROR] auth_service: Failed login for user admin from 192.168.1.10
+      - Line 7: 2026-10-12 09:04:19 [ERROR] auth_service: Failed login for user root from 192.168.1.10
+      - Line 9: Oct 12 09:10:11 lab-server sshd[2410]: Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2
+      - Line 10: Oct 12 09:10:34 lab-server sshd[2412]: Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2
+
+[2] SEC-002 | MEDIUM | Multiple failed login attempts from IP 192.168.1.10
+    IP Address    : 192.168.1.10
+    Time Window   : 2026-10-12 09:02:14 to 2026-10-12 09:04:19
+    Evidence Count: 3 (lines: 5, 6, 7)
+    Why Flagged   : IP address 192.168.1.10 generated 3 failed login attempts within 10 minutes (threshold: 3). This pattern is common in brute-force attempts, though it can also happen if a legitimate user or automated client has an expired password.
+    Next Step     : Verify ownership of this IP address. Consider rate-limiting or temporary blocking if the source is unauthorized.
+    Sample Events :
+      - Line 5: 2026-10-12 09:02:14 [ERROR] auth_service: Failed login for user admin from 192.168.1.10
+      - Line 6: 2026-10-12 09:03:05 [ERROR] auth_service: Failed login for user admin from 192.168.1.10
+      - Line 7: 2026-10-12 09:04:19 [ERROR] auth_service: Failed login for user root from 192.168.1.10
+
+[3] SEC-002 | MEDIUM | Multiple failed login attempts from IP 203.0.113.45
+    IP Address    : 203.0.113.45
+    Time Window   : 2026-10-12 09:10:11 to 2026-10-12 09:11:22
+    Evidence Count: 4 (lines: 9, 10, 11, 12)
+    Why Flagged   : IP address 203.0.113.45 generated 4 failed login attempts within 10 minutes (threshold: 3). This pattern is common in brute-force attempts, though it can also happen if a legitimate user or automated client has an expired password.
+    Next Step     : Verify ownership of this IP address. Consider rate-limiting or temporary blocking if the source is unauthorized.
+    Sample Events :
+      - Line 9: Oct 12 09:10:11 lab-server sshd[2410]: Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2
+      - Line 10: Oct 12 09:10:34 lab-server sshd[2412]: Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2
+      - Line 11: Oct 12 09:10:59 lab-server sshd[2415]: Failed password for invalid user admin from 203.0.113.45 port 54029 ssh2
+      - Line 12: Oct 12 09:11:22 lab-server sshd[2418]: Failed password for invalid user test from 203.0.113.45 port 54040 ssh2
+
+[4] SEC-003 | MEDIUM | Suspicious access indicator: invalid/nonexistent user probe
+    IP Address    : 203.0.113.45
+    Time Window   : 2026-10-12 09:10:11 to 2026-10-12 09:11:22
+    Evidence Count: 4 (lines: 9, 10, 11, 12)
+    Why Flagged   : Found 4 log event(s) matching 'invalid/nonexistent user probe' (source IP(s): 203.0.113.45). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.
+    Next Step     : Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.
+    Sample Events :
+      - Line 9: Oct 12 09:10:11 lab-server sshd[2410]: Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2
+      - Line 10: Oct 12 09:10:34 lab-server sshd[2412]: Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2
+      - Line 11: Oct 12 09:10:59 lab-server sshd[2415]: Failed password for invalid user admin from 203.0.113.45 port 54029 ssh2
+      - Line 12: Oct 12 09:11:22 lab-server sshd[2418]: Failed password for invalid user test from 203.0.113.45 port 54040 ssh2
+
+[5] SEC-003 | HIGH | Suspicious access indicator: path traversal
+    IP Address    : 198.51.100.77
+    Time Window   : 2026-10-12 09:17:02
+    Evidence Count: 1 (lines: 15)
+    Why Flagged   : Found 1 log event(s) matching 'path traversal' (source IP(s): 198.51.100.77). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.
+    Next Step     : Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.
+    Sample Events :
+      - Line 15: 2026-10-12 09:17:02 [WARNING] web_auth: Suspicious request for ../../etc/passwd from 198.51.100.77
+
+[6] SEC-003 | LOW | Suspicious access indicator: unauthorized/forbidden access
+    IP Address    : 198.51.100.77
+    Time Window   : 2026-10-12 09:16:30
+    Evidence Count: 1 (lines: 14)
+    Why Flagged   : Found 1 log event(s) matching 'unauthorized/forbidden access' (source IP(s): 198.51.100.77). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.
+    Next Step     : Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.
+    Sample Events :
+      - Line 14: 2026-10-12 09:16:30 [WARNING] auth_service: Unauthorized access attempt to /admin from 198.51.100.77
+
+[7] SEC-004 | HIGH | Unusual privilege or administrator activity
+    Time Window   : 2026-10-12 09:15:05 to 2026-10-12 09:17:45
+    Evidence Count: 2 (lines: 13, 16)
+    Why Flagged   : Detected 2 event(s) involving elevated privileges or administrative actions (such as sudo, root logins, or group/permission changes). Privileged activity may be completely legitimate during maintenance, but unauthorized changes carry high security impact.
+    Next Step     : Confirm each privileged command or account change matches an approved administrator action or maintenance window.
+    Sample Events :
+      - Line 13: Oct 12 09:15:05 lab-server sudo[2490]: alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/usr/sbin/usermod -aG sudo bob
+      - Line 16: 2026-10-12 09:17:45 [CRITICAL] sshd: Accepted password for root from 203.0.113.99 port 60122 ssh2
+
+------------------------------------------------------------------------
+3. RELEVANT LOG ENTRIES (20)
+------------------------------------------------------------------------
+  L1    2026-10-12 08:45:10 [INFO    ] auth_service (GENERAL): Service started and listening on port 22
+  L2    2026-10-12 08:50:02 [INFO    ] sshd (SUCCESS_LOGIN) | IP=10.0.0.15: Accepted password for user alice from 10.0.0.15 port 51204 ssh2
+  L3    2026-10-12 08:55:41 [WARNING ] sshd (FAILED_LOGIN) | IP=10.0.0.22: Failed password for user charlie from 10.0.0.22 port 49811 ssh2
+  L4    2026-10-12 08:56:03 [INFO    ] sshd (SUCCESS_LOGIN) | IP=10.0.0.22: Accepted password for user charlie from 10.0.0.22 port 49815 ssh2
+  L5    2026-10-12 09:02:14 [ERROR   ] auth_service (FAILED_LOGIN) | IP=192.168.1.10: Failed login for user admin from 192.168.1.10
+  L6    2026-10-12 09:03:05 [ERROR   ] auth_service (FAILED_LOGIN) | IP=192.168.1.10: Failed login for user admin from 192.168.1.10
+  L7    2026-10-12 09:04:19 [ERROR   ] auth_service (FAILED_LOGIN) | IP=192.168.1.10: Failed login for user root from 192.168.1.10
+  L8    2026-10-12 09:05:00 [WARNING ] auth_service (GENERAL) | IP=192.168.1.10: Account locked temporarily after repeated failures for user admin from 192.168.1.10
+  L9    2026-10-12 09:10:11 [WARNING ] sshd[2410] (FAILED_LOGIN) | IP=203.0.113.45: Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2
+  L10   2026-10-12 09:10:34 [WARNING ] sshd[2412] (FAILED_LOGIN) | IP=203.0.113.45: Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2
+  L11   2026-10-12 09:10:59 [WARNING ] sshd[2415] (FAILED_LOGIN) | IP=203.0.113.45: Failed password for invalid user admin from 203.0.113.45 port 54029 ssh2
+  L12   2026-10-12 09:11:22 [WARNING ] sshd[2418] (FAILED_LOGIN) | IP=203.0.113.45: Failed password for invalid user test from 203.0.113.45 port 54040 ssh2
+  L13   2026-10-12 09:15:05 [INFO    ] sudo[2490] (PRIVILEGE_CHANGE): alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/usr/sbin/usermod -aG sudo bob
+  L14   2026-10-12 09:16:30 [WARNING ] auth_service (SUSPICIOUS_ACCESS) | IP=198.51.100.77: Unauthorized access attempt to /admin from 198.51.100.77
+  L15   2026-10-12 09:17:02 [WARNING ] web_auth (SUSPICIOUS_ACCESS) | IP=198.51.100.77: Suspicious request for ../../etc/passwd from 198.51.100.77
+  L16   2026-10-12 09:17:45 [CRITICAL] sshd (PRIVILEGE_CHANGE) | IP=203.0.113.99: Accepted password for root from 203.0.113.99 port 60122 ssh2
+  L17   2026-10-12 09:20:00 [INFO    ] auth_service (SUCCESS_LOGIN) | IP=10.0.0.50: Session opened for user svc_backup from 10.0.0.50
+  L19   2026-10-12 09:25:12 [INFO    ] auth_service (GENERAL) | IP=10.0.0.15: User alice logged out from 10.0.0.15
+  L20   2026-10-12 09:26:01 [ERROR   ] auth_service (FAILED_LOGIN) | IP=192.168.1.10: Failed login for user admin from 192.168.1.10
+  L21   2026-10-12 09:28:18 [INFO    ] auth_service (GENERAL): Audit log rotation completed
+
+------------------------------------------------------------------------
+4. UNPARSED LINES (1)
+------------------------------------------------------------------------
+  L18   Reason: Line did not match any supported log format
+        Raw   : CORRUPTED_LINE_WITHOUT_TIMESTAMP_OR_FORMAT
+========================================================================

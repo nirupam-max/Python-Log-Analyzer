@@ -1,0 +1,64 @@
+========================================================================
+ADMINISTRATOR SECURITY ALERT (OFFLINE PREVIEW — NO EMAIL SENT)
+========================================================================
+To          : admin@example.local
+From        : python-log-analyzer@example.local
+Date        : 2026-12-26 11:15:09
+Subject     : [HIGH] Security Alert for sample_auth.log
+Source File : sample_logs\sample_auth.log
+Total Alerts: 7
+Flagged IPs : 192.168.1.10, 198.51.100.77, 203.0.113.45
+------------------------------------------------------------------------
+Hello Administrator,
+
+The Python Log Analyzer flagged the following event(s) for your review:
+
+1. [HIGH] SEC-001 — Repeated failed login attempts detected
+   Time Window: 2026-10-12 09:02:14 to 2026-10-12 09:11:22
+   Details    : 7 failed login attempts occurred within a 10-minute window (threshold: 3). A single typo is normal, but repeated failures in a short span may indicate password guessing, credential stuffing, or a misconfigured script.
+   Action     : Review whether the targeted usernames are valid accounts and check if any failed logins were followed by a successful login.
+   Evidence   : Line(s) 5, 6, 7, 9, 10, 11, 12
+
+2. [MEDIUM] SEC-002 — Multiple failed login attempts from IP 192.168.1.10
+   IP Address : 192.168.1.10
+   Time Window: 2026-10-12 09:02:14 to 2026-10-12 09:04:19
+   Details    : IP address 192.168.1.10 generated 3 failed login attempts within 10 minutes (threshold: 3). This pattern is common in brute-force attempts, though it can also happen if a legitimate user or automated client has an expired password.
+   Action     : Verify ownership of this IP address. Consider rate-limiting or temporary blocking if the source is unauthorized.
+   Evidence   : Line(s) 5, 6, 7
+
+3. [MEDIUM] SEC-002 — Multiple failed login attempts from IP 203.0.113.45
+   IP Address : 203.0.113.45
+   Time Window: 2026-10-12 09:10:11 to 2026-10-12 09:11:22
+   Details    : IP address 203.0.113.45 generated 4 failed login attempts within 10 minutes (threshold: 3). This pattern is common in brute-force attempts, though it can also happen if a legitimate user or automated client has an expired password.
+   Action     : Verify ownership of this IP address. Consider rate-limiting or temporary blocking if the source is unauthorized.
+   Evidence   : Line(s) 9, 10, 11, 12
+
+4. [MEDIUM] SEC-003 — Suspicious access indicator: invalid/nonexistent user probe
+   IP Address : 203.0.113.45
+   Time Window: 2026-10-12 09:10:11 to 2026-10-12 09:11:22
+   Details    : Found 4 log event(s) matching 'invalid/nonexistent user probe' (source IP(s): 203.0.113.45). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.
+   Action     : Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.
+   Evidence   : Line(s) 9, 10, 11, 12
+
+5. [HIGH] SEC-003 — Suspicious access indicator: path traversal
+   IP Address : 198.51.100.77
+   Time Window: 2026-10-12 09:17:02
+   Details    : Found 1 log event(s) matching 'path traversal' (source IP(s): 198.51.100.77). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.
+   Action     : Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.
+   Evidence   : Line(s) 15
+
+6. [LOW] SEC-003 — Suspicious access indicator: unauthorized/forbidden access
+   IP Address : 198.51.100.77
+   Time Window: 2026-10-12 09:16:30
+   Details    : Found 1 log event(s) matching 'unauthorized/forbidden access' (source IP(s): 198.51.100.77). These patterns are frequently used during reconnaissance or web/authentication probing, though they can also result from authorized security testing or mistyped URLs.
+   Action     : Inspect the request paths and HTTP status codes to confirm whether the server blocked the attempts and whether the source IP is expected.
+   Evidence   : Line(s) 14
+
+7. [HIGH] SEC-004 — Unusual privilege or administrator activity
+   Time Window: 2026-10-12 09:15:05 to 2026-10-12 09:17:45
+   Details    : Detected 2 event(s) involving elevated privileges or administrative actions (such as sudo, root logins, or group/permission changes). Privileged activity may be completely legitimate during maintenance, but unauthorized changes carry high security impact.
+   Action     : Confirm each privileged command or account change matches an approved administrator action or maintenance window.
+   Evidence   : Line(s) 13, 16
+
+Note: These alerts are potential security indicators, not confirmed attacks. Always verify context such as authorized maintenance, user typos, or misconfigured services before taking incident-response action.
+========================================================================

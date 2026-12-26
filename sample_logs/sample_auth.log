@@ -1,0 +1,21 @@
+2026-10-12 08:45:10 [INFO] auth_service: Service started and listening on port 22
+2026-10-12 08:50:02 [INFO] sshd: Accepted password for user alice from 10.0.0.15 port 51204 ssh2
+2026-10-12 08:55:41 [WARNING] sshd: Failed password for user charlie from 10.0.0.22 port 49811 ssh2
+2026-10-12 08:56:03 [INFO] sshd: Accepted password for user charlie from 10.0.0.22 port 49815 ssh2
+2026-10-12 09:02:14 [ERROR] auth_service: Failed login for user admin from 192.168.1.10
+2026-10-12 09:03:05 [ERROR] auth_service: Failed login for user admin from 192.168.1.10
+2026-10-12 09:04:19 [ERROR] auth_service: Failed login for user root from 192.168.1.10
+2026-10-12 09:05:00 [WARNING] auth_service: Account locked temporarily after repeated failures for user admin from 192.168.1.10
+Oct 12 09:10:11 lab-server sshd[2410]: Failed password for invalid user guest from 203.0.113.45 port 54001 ssh2
+Oct 12 09:10:34 lab-server sshd[2412]: Failed password for invalid user oracle from 203.0.113.45 port 54012 ssh2
+Oct 12 09:10:59 lab-server sshd[2415]: Failed password for invalid user admin from 203.0.113.45 port 54029 ssh2
+Oct 12 09:11:22 lab-server sshd[2418]: Failed password for invalid user test from 203.0.113.45 port 54040 ssh2
+Oct 12 09:15:05 lab-server sudo[2490]: alice : TTY=pts/0 ; PWD=/home/alice ; COMMAND=/usr/sbin/usermod -aG sudo bob
+2026-10-12 09:16:30 [WARNING] auth_service: Unauthorized access attempt to /admin from 198.51.100.77
+2026-10-12 09:17:02 [WARNING] web_auth: Suspicious request for ../../etc/passwd from 198.51.100.77
+2026-10-12 09:17:45 [CRITICAL] sshd: Accepted password for root from 203.0.113.99 port 60122 ssh2
+2026-10-12 09:20:00 [INFO] auth_service: Session opened for user svc_backup from 10.0.0.50
+CORRUPTED_LINE_WITHOUT_TIMESTAMP_OR_FORMAT
+2026-10-12 09:25:12 [INFO] auth_service: User alice logged out from 10.0.0.15
+2026-10-12 09:26:01 [ERROR] auth_service: Failed login for user admin from 192.168.1.10
+2026-10-12 09:28:18 [INFO] auth_service: Audit log rotation completed
